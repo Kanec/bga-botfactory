@@ -1,0 +1,2 @@
+-- SQL schema for HelloWorld game (BGA template)
+-- Define your game tables and structure here.

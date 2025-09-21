@@ -1,0 +1,3 @@
+# Example translation file (en)
+HELLO_WORLD = "Hello, World!"
+WELCOME = "Welcome to the game!"

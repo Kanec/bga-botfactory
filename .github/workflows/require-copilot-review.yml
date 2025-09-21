@@ -1,0 +1,17 @@
+name: Require Copilot Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  require-copilot-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for Copilot review marker
+        run: |
+          if ! grep -q "[copilot-reviewed]" <<< "${{ github.event.pull_request.body }}"; then
+            echo "Error: Pull request description must include [copilot-reviewed] to indicate Copilot review." >&2
+            exit 1
+          fi
+        shell: bash

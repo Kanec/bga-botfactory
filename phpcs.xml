@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<ruleset name="BGA PHP_CodeSniffer">
+  <description>PHP_CodeSniffer rules for BGA Studio template</description>
+  <rule ref="PSR12"/>
+  <arg name="warning-severity" value="0"/>
+  <file>backend/modules/</file>
+</ruleset>

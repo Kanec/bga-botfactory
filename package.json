@@ -1,0 +1,44 @@
+{
+  "name": "bga-template",
+  "version": "0.1.0",
+  "description": "Board Game Arena Studio template with TypeScript and SCSS support",
+  "scripts": {
+    "build:js": "tsc --project tsconfig.json --outDir frontend/js",
+    "build:css": "sass frontend/styles/style.scss frontend/css/style.css",
+    "build": "npm run build:js && npm run build:css",
+    "test": "jest --config jest.config.js",
+    "lint": "eslint 'frontend/main.ts'",
+    "format": "prettier --write 'frontend/main.ts'",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@commitlint/config-conventional": "^19.8.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.3.3",
+    "@typescript-eslint/eslint-plugin": "^8.44.0",
+    "@typescript-eslint/parser": "^8.44.0",
+    "commitlint": "^19.8.1",
+    "eslint": "^9.36.0",
+    "globals": "^16.4.0",
+    "husky": "^8.0.0",
+    "jest": "^30.1.3",
+    "jest-environment-jsdom": "^30.1.2",
+    "lint-staged": "^16.1.6",
+    "prettier": "^3.6.2",
+    "sass": "^1.70.0",
+    "ts-jest": "^29.4.1",
+    "typescript": "^5.0.0"
+  },
+  "lint-staged": {
+    "frontend/**/*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "frontend/**/*.scss": [
+      "prettier --write"
+    ],
+    "backend/**/*.php": [
+      "php vendor/bin/phpcs --standard=phpcs.xml --report=full"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# Exclude BGA framework stubs from production artifacts
+backend/modules/table/table.game.php

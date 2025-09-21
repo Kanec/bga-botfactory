@@ -1,0 +1,20 @@
+{
+  "name": "bga-template-dev",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-typescript-next",
+        "syler.sass-indented"
+      ]
+    }
+  },
+  "postCreateCommand": "npm install -g typescript sass && echo 'Dev container ready'"
+}

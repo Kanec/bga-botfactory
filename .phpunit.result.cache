@@ -1,0 +1,1 @@
+{"version":2,"defects":{"HelloWorldTest::testGetAllDatasReturnsHelloMessage":8,"BgaTemplateTest\\HelloWorldTest::testGetAllDatasReturnsHelloMessage":8},"times":{"HelloWorldTest::testGetAllDatasReturnsHelloMessage":0.145,"BgaTemplateTest\\HelloWorldTest::testGetAllDatasReturnsHelloMessage":0.17}}

@@ -1,0 +1,74 @@
+name: CI
+
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Node.js dependencies
+        run: npm install
+      - name: Build frontend
+        run: npm run build
+      - name: Type-check JS/TS
+        run: npx tsc --noEmit
+      - name: Run JS/TS tests
+        run: npm test
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - name: Install Composer dependencies
+        run: composer install
+      - name: Run PHP linter
+        run: vendor/bin/phpcs --standard=phpcs.xml backend/modules/
+      - name: Run PHP tests
+        run: vendor/bin/phpunit backend/tests/
+
+  package-and-upload:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build frontend
+        run: |
+          npm install
+          npm run build
+  # Removed empty step: Prepare upload package
+      - name: Validate BGA Studio checklist
+        run: bash .github/scripts/bga_checklist.sh
+        shell: bash
+        continue-on-error: false
+      - name: Prepare upload package
+        run: |
+          mkdir -p bga-upload
+          rsync -av --exclude-from='.bgaignore' backend bga-upload/
+          rsync -av --exclude-from='.bgaignore' frontend bga-upload/
+          rsync -av --exclude-from='.bgaignore' img bga-upload/
+          cp frontend/index.html bga-upload/
+          cp phpunit.xml bga-upload/
+          cp composer.json bga-upload/
+          cp package.json bga-upload/
+          cp tsconfig.json bga-upload/
+          cp jest.config.js bga-upload/
+      - name: Create zip archive
+        run: |
+          cd bga-upload
+          zip -r ../bga-upload.zip .
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bga-upload
+          path: bga-upload.zip
